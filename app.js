@@ -23,8 +23,33 @@ async function loadPlaces() {
   return JSON.parse(document.querySelector('#offline-data').textContent);
 }
 
+function showPlacePhoto(card, place) {
+  const { image, imageCredit } = place;
+  if (typeof image !== 'string') return;
+  const isIllustration = /^images\/[a-z0-9-]+\.svg$/.test(image);
+  if (!isIllustration && !image.startsWith('https://')) return;
+
+  const figure = card.querySelector('.place-photo');
+  const photo = figure.querySelector('.place-image');
+  photo.alt = isIllustration ? place.name + ' 분위기를 그린 임시 그림' : place.name + ' 사진';
+  photo.addEventListener('error', () => { figure.hidden = true; }, { once: true });
+  if (imageCredit) {
+    const credit = figure.querySelector('.place-photo-credit');
+    const author = credit.querySelector('.photo-author');
+    const license = credit.querySelector('.photo-license');
+    author.textContent = '사진 ' + imageCredit.author;
+    author.href = imageCredit.source;
+    license.textContent = imageCredit.license;
+    license.href = imageCredit.licenseUrl;
+    credit.hidden = false;
+  }
+  figure.hidden = false;
+  photo.src = image;
+}
+
 function createCard(place, index) {
   const card = cardTemplate.content.firstElementChild.cloneNode(true);
+  showPlacePhoto(card, place);
   const number = card.querySelector('.place-number');
   number.textContent = index + 1;
   card.querySelector('.place-kind').textContent = place.kind;

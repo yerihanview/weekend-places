@@ -6,6 +6,13 @@
       "name": "경복궁",
       "desc": "광화문과 근정전이 있는 조선의 궁궐",
       "kind": "궁궐",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/63/%EA%B4%91%ED%99%94%EB%AC%B8_%EC%9B%94%EB%8C%80.jpg/960px-%EA%B4%91%ED%99%94%EB%AC%B8_%EC%9B%94%EB%8C%80.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "imageCredit": {
+        "author": "서울관광 아카이브",
+        "source": "https://commons.wikimedia.org/wiki/File:%EA%B4%91%ED%99%94%EB%AC%B8_%EC%9B%94%EB%8C%80.jpg",
+        "license": "공공누리 제1유형",
+        "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do"
+      },
       "source": "https://korean.visitseoul.net/attractions/%EA%B2%BD%EB%B3%B5%EA%B6%81/KOP000072",
       "lat": 37.57857,
       "lng": 126.97697
@@ -15,6 +22,13 @@
       "name": "북한산국립공원",
       "desc": "바위 능선과 북한산성을 만나는 산",
       "kind": "산",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f1/Bukhansan%2C_Begundae.jpg/960px-Bukhansan%2C_Begundae.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "imageCredit": {
+        "author": "Olga Lipunova",
+        "source": "https://commons.wikimedia.org/wiki/File:Bukhansan,_Begundae.jpg",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+      },
       "source": "https://korean.visitseoul.net/area/%EB%B6%81%ED%95%9C%EC%82%B0%EA%B5%AD%EB%A6%BD%EA%B3%B5%EC%9B%90/KOP000369",
       "lat": 37.65818,
       "lng": 126.99111
@@ -24,6 +38,13 @@
       "name": "국립중앙박물관",
       "desc": "반가사유상 등 한국 유물을 만나는 곳",
       "kind": "박물관",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/24/National_Museum_of_Korea%2C_Seoul_%282%29_%2840236586235%29.jpg/960px-National_Museum_of_Korea%2C_Seoul_%282%29_%2840236586235%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "imageCredit": {
+        "author": "Richard Mortel from Riyadh, Saudi Arabia",
+        "source": "https://commons.wikimedia.org/wiki/File:National_Museum_of_Korea,_Seoul_(2)_(40236586235).jpg",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+      },
       "source": "https://korean.visitseoul.net/etc-area/%EA%B5%AD%EB%A6%BD%EC%A4%91%EC%95%99%EB%B0%95%EB%AC%BC%EA%B4%80_/433",
       "lat": 37.52393,
       "lng": 126.98037
@@ -33,6 +54,13 @@
       "name": "남산서울타워",
       "desc": "남산에서 서울 도심과 야경을 보는 곳",
       "kind": "전망대",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/Namsam_Seoul_Tower.jpg/960px-Namsam_Seoul_Tower.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "imageCredit": {
+        "author": "Marykev",
+        "source": "https://commons.wikimedia.org/wiki/File:Namsam_Seoul_Tower.jpg",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
       "source": "https://korean.visitseoul.net/attractions/%EB%82%A8%EC%82%B0%EC%84%9C%EC%9A%B8%ED%83%80%EC%9B%8C/KOP000036",
       "lat": 37.55112,
       "lng": 126.98787
@@ -42,6 +70,13 @@
       "name": "창덕궁",
       "desc": "전각과 연못이 있는 후원을 품은 궁궐",
       "kind": "궁궐",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/%EC%B0%BD%EB%8D%95%EA%B6%81_%EC%A0%84%EA%B2%BD_%282012%29.jpg/960px-%EC%B0%BD%EB%8D%95%EA%B6%81_%EC%A0%84%EA%B2%BD_%282012%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "imageCredit": {
+        "author": "문화재청",
+        "source": "https://commons.wikimedia.org/wiki/File:%EC%B0%BD%EB%8D%95%EA%B6%81_%EC%A0%84%EA%B2%BD_(2012).jpg",
+        "license": "공공누리 제1유형",
+        "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do"
+      },
       "source": "https://korean.visitseoul.net/attractions/%EC%B0%BD%EB%8D%95%EA%B6%81/KOP000295",
       "lat": 37.58256,
       "lng": 126.99093
@@ -51,6 +86,13 @@
       "name": "여의도한강공원",
       "desc": "한강을 따라 산책과 자전거를 즐기는 공원",
       "kind": "공원",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3a/Yeouido_Hangang_Park_from_Mapo_Bridge_1.jpg/960px-Yeouido_Hangang_Park_from_Mapo_Bridge_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "imageCredit": {
+        "author": "kallerna",
+        "source": "https://commons.wikimedia.org/wiki/File:Yeouido_Hangang_Park_from_Mapo_Bridge_1.jpg",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
       "source": "https://hangang.seoul.go.kr/www/contents/669.do?mid=473",
       "lat": 37.52773,
       "lng": 126.93297
@@ -60,6 +102,7 @@
       "name": "동대문디자인플라자",
       "desc": "곡선 건축이 돋보이는 디자인 전시 공간",
       "kind": "전시장",
+      "image": "images/ddp-gallery.svg",
       "source": "https://korean.visitseoul.net/attractions/Dongdaemun-Design-Plaza-kr_/24679",
       "lat": 37.56744,
       "lng": 127.00947
@@ -69,6 +112,13 @@
       "name": "해운대해수욕장",
       "desc": "넓은 백사장이 펼쳐진 부산의 대표 바다",
       "kind": "해변",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ea/Haeundae_Beach_May_2024.jpg/960px-Haeundae_Beach_May_2024.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "imageCredit": {
+        "author": "Brit in Seoul",
+        "source": "https://commons.wikimedia.org/wiki/File:Haeundae_Beach_May_2024.jpg",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
       "source": "https://www.visitbusan.net/kr/index.do?lang_cd=ko&menuCd=DOM_000000201001001000&uc_seq=373",
       "lat": 35.15855,
       "lng": 129.16053
@@ -78,6 +128,13 @@
       "name": "태종대",
       "desc": "영도 끝자락의 바다와 기암절벽",
       "kind": "해안",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/4/47/Korea-Busan-Taejongdae-03.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "imageCredit": {
+        "author": "*intacto",
+        "source": "https://commons.wikimedia.org/wiki/File:Korea-Busan-Taejongdae-03.jpg",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+      },
       "source": "https://korean.visitkorea.or.kr/detail/ms_detail.do?cotid=37cbbf09-7ee8-41b5-91c8-1332d8aad82b",
       "lat": 35.0597,
       "lng": 129.07981
@@ -87,6 +144,13 @@
       "name": "감천문화마을",
       "desc": "색색의 집이 계단처럼 이어진 산동네",
       "kind": "마을",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ee/Gamcheon_Houses%2C_2024.jpg/960px-Gamcheon_Houses%2C_2024.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "imageCredit": {
+        "author": "Bl00dnFl4mes",
+        "source": "https://commons.wikimedia.org/wiki/File:Gamcheon_Houses,_2024.jpg",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
       "source": "https://www.visitbusan.net/kr/index.do?lang_cd=ko&menuCd=DOM_000000201001001000&uc_seq=365",
       "lat": 35.097,
       "lng": 129.009
@@ -96,6 +160,13 @@
       "name": "해동용궁사",
       "desc": "기장 바닷가에 자리한 사찰",
       "kind": "사찰",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6f/%ED%95%B4%EB%8F%99%EC%9A%A9%EA%B6%81%EC%82%AC_%EC%82%AC%EC%B0%B0_%EC%A0%84%EA%B2%BD.jpg/960px-%ED%95%B4%EB%8F%99%EC%9A%A9%EA%B6%81%EC%82%AC_%EC%82%AC%EC%B0%B0_%EC%A0%84%EA%B2%BD.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "imageCredit": {
+        "author": "박혜민",
+        "source": "https://commons.wikimedia.org/wiki/File:%ED%95%B4%EB%8F%99%EC%9A%A9%EA%B6%81%EC%82%AC_%EC%82%AC%EC%B0%B0_%EC%A0%84%EA%B2%BD.jpg",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+      },
       "source": "https://www.visitbusan.net/kr/index.do?lang_cd=ko&menuCd=DOM_000000201001001000&uc_seq=261",
       "lat": 35.1884,
       "lng": 129.22307
@@ -105,6 +176,13 @@
       "name": "경포해변",
       "desc": "백사장 뒤로 소나무 숲이 이어지는 해변",
       "kind": "해변",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a9/%EA%B2%BD%ED%8F%AC%ED%95%B4%EB%B3%80.jpg/960px-%EA%B2%BD%ED%8F%AC%ED%95%B4%EB%B3%80.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "imageCredit": {
+        "author": "Iddd00",
+        "source": "https://commons.wikimedia.org/wiki/File:%EA%B2%BD%ED%8F%AC%ED%95%B4%EB%B3%80.jpg",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
       "source": "https://access.visitkorea.or.kr/opentour/detail.do?cotId=aecbf04b-0211-4ef4-b8c4-6c4fe8d59700",
       "lat": 37.80389,
       "lng": 128.90969
@@ -114,6 +192,13 @@
       "name": "오죽헌",
       "desc": "율곡 이이가 태어난 조선시대 옛집",
       "kind": "고택",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/40/20151003OjukheonDSC03018.jpg/960px-20151003OjukheonDSC03018.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "imageCredit": {
+        "author": "최광모",
+        "source": "https://commons.wikimedia.org/wiki/File:20151003OjukheonDSC03018.jpg",
+        "license": "CC0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+      },
       "source": "https://access.visitkorea.or.kr/ms/detail.do?cotId=b4e76408-f34d-4778-8641-dbcceb340ece",
       "lat": 37.77865,
       "lng": 128.87808
@@ -123,6 +208,13 @@
       "name": "정동진해변",
       "desc": "정동진역 앞에서 해돋이를 보는 해변",
       "kind": "해변",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/e/e6/Jeongdongjin_Beach.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "imageCredit": {
+        "author": "Loewelad",
+        "source": "https://commons.wikimedia.org/wiki/File:Jeongdongjin_Beach.jpg",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+      },
       "source": "https://access.visitkorea.or.kr/ms/detail.do?cotId=60b3ac94-f4ac-44ca-a6f5-213db72833cb",
       "lat": 37.69179,
       "lng": 129.03331
@@ -132,6 +224,13 @@
       "name": "강릉선교장",
       "desc": "조선시대 가옥의 모습을 간직한 한옥",
       "kind": "고택",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/95/Seongyojang_20220501_060.jpg/960px-Seongyojang_20220501_060.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "imageCredit": {
+        "author": "Mobius6",
+        "source": "https://commons.wikimedia.org/wiki/File:Seongyojang_20220501_060.jpg",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
       "source": "https://knsgj.net/seongyojang",
       "lat": 37.78611,
       "lng": 128.88583
@@ -141,6 +240,13 @@
       "name": "성산일출봉",
       "desc": "바다 위로 솟은 분화구와 해돋이 명소",
       "kind": "산",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/Seongsan_Ilchulbong_Tuff_Cone.jpg/960px-Seongsan_Ilchulbong_Tuff_Cone.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "imageCredit": {
+        "author": "K7567",
+        "source": "https://commons.wikimedia.org/wiki/File:Seongsan_Ilchulbong_Tuff_Cone.jpg",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+      },
       "source": "https://access.visitkorea.or.kr/ms/detail.do?cotId=2c7347c4-c36e-4575-8096-04a4df7c0953",
       "lat": 33.4589,
       "lng": 126.9408
@@ -150,6 +256,13 @@
       "name": "협재해수욕장",
       "desc": "맑은 바다 너머로 비양도가 보이는 해변",
       "kind": "해변",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/Hyeopjae.jpg/960px-Hyeopjae.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "imageCredit": {
+        "author": "Lcarrion88",
+        "source": "https://commons.wikimedia.org/wiki/File:Hyeopjae.jpg",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
       "source": "https://www.visitjeju.net/kr/detail/view?contentsid=CONT_000000000500697&menuId=DOM_000001718000000000",
       "lat": 33.39248,
       "lng": 126.23899
@@ -159,6 +272,13 @@
       "name": "천지연폭포",
       "desc": "서귀포 숲길 끝에서 만나는 폭포",
       "kind": "폭포",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/Korea-Jeju-Cheonjiyeon_Waterfall-01.jpg/960px-Korea-Jeju-Cheonjiyeon_Waterfall-01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "imageCredit": {
+        "author": "Martin Chen",
+        "source": "https://commons.wikimedia.org/wiki/File:Korea-Jeju-Cheonjiyeon_Waterfall-01.jpg",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+      },
       "source": "https://english.visitkorea.or.kr/svc/whereToGo/locIntrdn/rgnContentsView.do?menuSn=351&vcontsId=104751",
       "lat": 33.24693,
       "lng": 126.55453
@@ -168,6 +288,13 @@
       "name": "국립제주박물관",
       "desc": "유물과 전시로 제주의 역사를 만나는 곳",
       "kind": "박물관",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fd/Jeju_Island_20141129_10_%2815926202611%29.jpg/960px-Jeju_Island_20141129_10_%2815926202611%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "imageCredit": {
+        "author": "Republic of Korea from Seoul, Republic of Korea",
+        "source": "https://commons.wikimedia.org/wiki/File:Jeju_Island_20141129_10_(15926202611).jpg",
+        "license": "CC BY-SA 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+      },
       "source": "https://jeju.museum.go.kr/html/kr/",
       "lat": 33.51346,
       "lng": 126.54891
