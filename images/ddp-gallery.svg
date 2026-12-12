@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-labelledby="title">
+  <title id="title">동대문의 저녁 전시 공간을 상상한 그림</title>
+  <defs>
+    <linearGradient id="wall" x2="0" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#172436"/>
+      <stop offset="1" stop-color="#435363"/>
+    </linearGradient>
+    <linearGradient id="floor" x2="0" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#757e84"/>
+      <stop offset="1" stop-color="#1e2b39"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#wall)" d="M0 0h800v450H0z"/>
+  <path fill="url(#floor)" d="M0 326 400 266 800 326v124H0z"/>
+  <g fill="none" stroke="#a5bdce" stroke-width="2" opacity=".42">
+    <path d="M-130 342Q116 2 400 50q279-48 530 292"/>
+    <path d="M-70 343Q145 48 400 90q260-42 474 253"/>
+    <path d="M10 348Q174 117 400 130q224-13 391 218"/>
+    <path d="M96 331q118-160 304-156 183-4 303 156"/>
+    <path d="M0 388 400 266l400 122M109 450l291-184 290 184M281 450l119-184 118 184"/>
+  </g>
+  <g stroke="#132234" stroke-width="5">
+    <path fill="#f4bc7c" d="M104 216h125v98H104z"/>
+    <path fill="#adcaca" d="M336 192h128v90H336z"/>
+    <path fill="#ef9584" d="M570 215h125v100H570z"/>
+  </g>
+  <path fill="#aa5949" d="M118 299l40-67 35 49 21-22v40z"/>
+  <circle cx="400" cy="236" r="30" fill="#446d76"/>
+  <path fill="none" stroke="#7c4156" stroke-width="8" d="M585 270q20-43 46-10t48-10m-94 38q20-43 46-10t48-10"/>
+  <path fill="#f7dfad" opacity=".35" d="M102 318h132l72 77H33zm229-34h140l41 58H291zm239 34h130l68 78H502z"/>
+</svg>

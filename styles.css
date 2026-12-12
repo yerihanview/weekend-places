@@ -75,6 +75,12 @@ h1, h2, h3, h4, p { margin: 0; }
 .place-map-link:hover { text-decoration: underline; text-underline-offset: .2em; }
 .place-source span { font-size: .92rem; }
 
+.place-card > .place-body { flex: 1; }
+.place-photo { margin: 0; overflow: hidden; border-radius: 13px 13px 0 0; background: var(--paper); }
+.place-image { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+.place-photo-credit { display: flex; flex-wrap: wrap; gap: 3px 8px; padding: 5px 10px; border-bottom: 1px solid var(--border); color: var(--muted); font-size: .68rem; line-height: 1.4; overflow-wrap: anywhere; }
+.place-photo-credit a { text-underline-offset: .12em; }
+
 .map-panel { display: grid; grid-template-rows: auto 1fr auto; min-width: 0; background: white; border: 1px solid var(--border); border-radius: 14px; overflow: hidden; }
 .map-header { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 5px 15px; padding: 13px 16px; }
 .map-header h3 { font-size: 1rem; letter-spacing: -.04em; }
