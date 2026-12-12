@@ -6,6 +6,7 @@
   <meta name="theme-color" content="#143b2c">
   <title>주말엔</title>
   <link rel="stylesheet" href="styles.css">
+  <script src="data/map-boundaries.js" defer></script>
   <script src="app.js" defer></script>
 </head>
 <body>
@@ -31,7 +32,25 @@
         <h3 id="results-title">추천 여행지</h3>
         <p class="results-count" id="results-count" role="status"></p>
       </div>
-      <ul class="places" id="places" aria-labelledby="results-title"></ul>
+      <div class="results-layout" id="results-layout">
+        <ul class="places" id="places" aria-labelledby="results-title"></ul>
+        <section class="map-panel" id="places-map" aria-labelledby="map-title" hidden>
+          <div class="map-header">
+            <h3 id="map-title">여행지 지도</h3>
+            <p id="map-selection" role="status">핀을 눌러 장소를 확인하세요.</p>
+          </div>
+          <div class="map-viewport" id="map-viewport">
+            <canvas id="map-canvas" aria-hidden="true"></canvas>
+            <div class="map-markers" id="map-markers" role="group" aria-label="지도 위 여행지"></div>
+            <span class="map-north" aria-hidden="true">N <span>↑</span></span>
+            <span class="map-scale" id="map-scale" aria-hidden="true"></span>
+          </div>
+          <div class="map-credit">
+            경계 데이터 <a href="https://www.geoboundaries.org/api/current/gbOpen/KOR/ADM2/" target="_blank" rel="noopener noreferrer">geoBoundaries / citypopulation.de</a>
+            · <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener noreferrer">CC BY 3.0</a> · 일부 지역 발췌
+          </div>
+        </section>
+      </div>
       <p class="empty" id="empty" hidden></p>
       <noscript><p class="empty">여행지를 보려면 JavaScript를 켜 주세요.</p></noscript>
     </section>
@@ -45,12 +64,17 @@
   <template id="place-template">
     <li class="place-card">
       <div class="place-body">
-        <span class="place-icon" aria-hidden="true"></span>
-        <p class="place-kind"></p>
+        <div class="place-meta">
+          <span class="place-number" aria-hidden="true"></span>
+          <p class="place-kind"></p>
+        </div>
         <h4 class="place-name"></h4>
         <p class="place-desc"></p>
       </div>
-      <a class="place-source" target="_blank" rel="noopener noreferrer">출처 보기 <span aria-hidden="true">↗</span></a>
+      <div class="place-actions">
+        <button class="place-map-link" type="button">지도에서 보기</button>
+        <a class="place-source" target="_blank" rel="noopener noreferrer">출처 보기 <span aria-hidden="true">↗</span></a>
+      </div>
     </li>
   </template>
 
@@ -64,84 +88,108 @@
       "name": "경복궁",
       "desc": "광화문과 근정전이 있는 조선의 궁궐",
       "kind": "궁궐",
-      "source": "https://korean.visitseoul.net/attractions/%EA%B2%BD%EB%B3%B5%EA%B6%81/KOP000072"
+      "source": "https://korean.visitseoul.net/attractions/%EA%B2%BD%EB%B3%B5%EA%B6%81/KOP000072",
+      "lat": 37.57857,
+      "lng": 126.97697
     },
     {
       "region": "서울",
       "name": "북한산국립공원",
       "desc": "바위 능선과 북한산성을 만나는 산",
       "kind": "산",
-      "source": "https://korean.visitseoul.net/area/%EB%B6%81%ED%95%9C%EC%82%B0%EA%B5%AD%EB%A6%BD%EA%B3%B5%EC%9B%90/KOP000369"
+      "source": "https://korean.visitseoul.net/area/%EB%B6%81%ED%95%9C%EC%82%B0%EA%B5%AD%EB%A6%BD%EA%B3%B5%EC%9B%90/KOP000369",
+      "lat": 37.65818,
+      "lng": 126.99111
     },
     {
       "region": "서울",
       "name": "국립중앙박물관",
       "desc": "반가사유상 등 한국 유물을 만나는 곳",
       "kind": "박물관",
-      "source": "https://korean.visitseoul.net/etc-area/%EA%B5%AD%EB%A6%BD%EC%A4%91%EC%95%99%EB%B0%95%EB%AC%BC%EA%B4%80_/433"
+      "source": "https://korean.visitseoul.net/etc-area/%EA%B5%AD%EB%A6%BD%EC%A4%91%EC%95%99%EB%B0%95%EB%AC%BC%EA%B4%80_/433",
+      "lat": 37.52393,
+      "lng": 126.98037
     },
     {
       "region": "서울",
       "name": "남산서울타워",
       "desc": "남산에서 서울 도심과 야경을 보는 곳",
       "kind": "전망대",
-      "source": "https://korean.visitseoul.net/attractions/%EB%82%A8%EC%82%B0%EC%84%9C%EC%9A%B8%ED%83%80%EC%9B%8C/KOP000036"
+      "source": "https://korean.visitseoul.net/attractions/%EB%82%A8%EC%82%B0%EC%84%9C%EC%9A%B8%ED%83%80%EC%9B%8C/KOP000036",
+      "lat": 37.55112,
+      "lng": 126.98787
     },
     {
       "region": "부산",
       "name": "해운대해수욕장",
       "desc": "넓은 백사장이 펼쳐진 부산의 대표 바다",
       "kind": "해변",
-      "source": "https://www.visitbusan.net/kr/index.do?lang_cd=ko&menuCd=DOM_000000201001001000&uc_seq=373"
+      "source": "https://www.visitbusan.net/kr/index.do?lang_cd=ko&menuCd=DOM_000000201001001000&uc_seq=373",
+      "lat": 35.15855,
+      "lng": 129.16053
     },
     {
       "region": "부산",
       "name": "태종대",
       "desc": "영도 끝자락의 바다와 기암절벽",
       "kind": "해안",
-      "source": "https://korean.visitkorea.or.kr/detail/ms_detail.do?cotid=37cbbf09-7ee8-41b5-91c8-1332d8aad82b"
+      "source": "https://korean.visitkorea.or.kr/detail/ms_detail.do?cotid=37cbbf09-7ee8-41b5-91c8-1332d8aad82b",
+      "lat": 35.0597,
+      "lng": 129.07981
     },
     {
       "region": "부산",
       "name": "감천문화마을",
       "desc": "색색의 집이 계단처럼 이어진 산동네",
       "kind": "마을",
-      "source": "https://www.visitbusan.net/kr/index.do?lang_cd=ko&menuCd=DOM_000000201001001000&uc_seq=365"
+      "source": "https://www.visitbusan.net/kr/index.do?lang_cd=ko&menuCd=DOM_000000201001001000&uc_seq=365",
+      "lat": 35.097,
+      "lng": 129.009
     },
     {
       "region": "부산",
       "name": "해동용궁사",
       "desc": "기장 바닷가에 자리한 사찰",
       "kind": "사찰",
-      "source": "https://www.visitbusan.net/kr/index.do?lang_cd=ko&menuCd=DOM_000000201001001000&uc_seq=261"
+      "source": "https://www.visitbusan.net/kr/index.do?lang_cd=ko&menuCd=DOM_000000201001001000&uc_seq=261",
+      "lat": 35.1884,
+      "lng": 129.22307
     },
     {
       "region": "강릉",
       "name": "경포해변",
       "desc": "백사장 뒤로 소나무 숲이 이어지는 해변",
       "kind": "해변",
-      "source": "https://access.visitkorea.or.kr/opentour/detail.do?cotId=aecbf04b-0211-4ef4-b8c4-6c4fe8d59700"
+      "source": "https://access.visitkorea.or.kr/opentour/detail.do?cotId=aecbf04b-0211-4ef4-b8c4-6c4fe8d59700",
+      "lat": 37.80389,
+      "lng": 128.90969
     },
     {
       "region": "강릉",
       "name": "오죽헌",
       "desc": "율곡 이이가 태어난 조선시대 옛집",
       "kind": "고택",
-      "source": "https://access.visitkorea.or.kr/ms/detail.do?cotId=b4e76408-f34d-4778-8641-dbcceb340ece"
+      "source": "https://access.visitkorea.or.kr/ms/detail.do?cotId=b4e76408-f34d-4778-8641-dbcceb340ece",
+      "lat": 37.77865,
+      "lng": 128.87808
     },
     {
       "region": "강릉",
       "name": "정동진해변",
       "desc": "정동진역 앞에서 해돋이를 보는 해변",
       "kind": "해변",
-      "source": "https://access.visitkorea.or.kr/ms/detail.do?cotId=60b3ac94-f4ac-44ca-a6f5-213db72833cb"
+      "source": "https://access.visitkorea.or.kr/ms/detail.do?cotId=60b3ac94-f4ac-44ca-a6f5-213db72833cb",
+      "lat": 37.69179,
+      "lng": 129.03331
     },
     {
       "region": "강릉",
       "name": "강릉선교장",
       "desc": "조선시대 가옥의 모습을 간직한 한옥",
       "kind": "고택",
-      "source": "https://knsgj.net/seongyojang"
+      "source": "https://knsgj.net/seongyojang",
+      "lat": 37.78611,
+      "lng": 128.88583
     }
   ]
 }

@@ -3,6 +3,7 @@
   --ink: #163326;
   --muted: #506359;
   --green: #20533b;
+  --green-soft: #e7efe2;
   --paper: #f7f8f2;
   --border: #dce4d9;
   font-family: Pretendard, "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
@@ -54,22 +55,45 @@ h1, h2, h3, h4, p { margin: 0; }
 .results-header { display: flex; align-items: baseline; gap: 11px; margin-block: 24px 13px; }
 .results-header h3 { font-size: 1.12rem; letter-spacing: -.04em; }
 .results-count { color: var(--muted); font-size: .86rem; }
+.results-layout:has(.map-panel:not([hidden])) { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr); align-items: stretch; gap: 16px; }
 .places { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin: 0; padding: 0; list-style: none; }
+.results-layout:has(.map-panel:not([hidden])) .places { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .place-card { min-width: 0; display: flex; flex-direction: column; justify-content: space-between; background: #fff; border: 1px solid var(--border); border-radius: 14px; }
-.place-body { padding: 17px 17px 15px; }
-.place-icon { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 10px; background: #edf2e5; font-family: "Segoe UI Emoji", "Apple Color Emoji", sans-serif; font-size: 1.23rem; }
-.place-icon[data-kind="해변"], .place-icon[data-kind="해안"] { background: #e5f1ef; }
-.place-icon[data-kind="궁궐"], .place-icon[data-kind="고택"], .place-icon[data-kind="사찰"] { background: #f5efe1; }
-.place-kind { margin-block: 13px 4px; color: var(--green); font-size: .78rem; font-weight: 800; }
+.place-card.is-selected { border-color: var(--green); box-shadow: inset 0 0 0 1px var(--green); }
+.place-body { padding: 16px 16px 14px; }
+.place-meta { display: flex; align-items: center; gap: 9px; margin-bottom: 11px; }
+.place-number { display: grid; place-items: center; width: 31px; height: 31px; border-radius: 50%; background: var(--green-soft); color: var(--green); font-size: .84rem; font-weight: 800; }
+.place-card.is-selected .place-number { color: white; background: var(--green); }
+.place-kind { color: var(--green); font-size: .78rem; font-weight: 800; }
 .place-name { font-size: 1.18rem; line-height: 1.3; letter-spacing: -.048em; overflow-wrap: anywhere; }
 .place-desc { margin-top: 7px; color: var(--muted); font-size: .87rem; line-height: 1.5; word-break: keep-all; overflow-wrap: anywhere; }
-.place-source { display: flex; justify-content: space-between; align-items: center; gap: 10px; min-height: 44px; padding: 10px 17px; border-top: 1px solid var(--border); color: var(--green); font-size: .8rem; font-weight: 700; text-decoration: none; }
-.place-source span { font-size: 1rem; }
+.place-actions { display: flex; flex-wrap: wrap; border-top: 1px solid var(--border); padding-inline: 9px; }
+.place-actions:empty { display: none; }
+.place-source, .place-map-link { display: inline-flex; align-items: center; justify-content: center; gap: 5px; min-height: 44px; padding: 7px; border: 0; background: transparent; color: var(--green); font-size: .78rem; font-weight: 750; text-decoration: none; cursor: pointer; }
+.place-map-link:hover { text-decoration: underline; text-underline-offset: .2em; }
+.place-source span { font-size: .92rem; }
+
+.map-panel { display: grid; grid-template-rows: auto 1fr auto; min-width: 0; background: white; border: 1px solid var(--border); border-radius: 14px; overflow: hidden; }
+.map-header { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 5px 15px; padding: 13px 16px; }
+.map-header h3 { font-size: 1rem; letter-spacing: -.04em; }
+.map-header p { color: var(--green); font-size: .8rem; font-weight: 700; }
+.map-viewport { position: relative; min-height: 315px; isolation: isolate; background: #dae9e4; border-block: 1px solid var(--border); }
+#map-canvas, .map-markers { position: absolute; inset: 0; width: 100%; height: 100%; }
+.map-marker { position: absolute; transform: translate(-50%, -50%); min-width: 34px; height: 34px; padding: 0 5px; border: 2px solid white; border-radius: 50%; background: var(--green); color: white; box-shadow: 0 2px 7px #13372f42; font-size: .83rem; font-weight: 800; cursor: pointer; }
+.map-marker:hover, .map-marker:focus-visible, .map-marker[aria-pressed="true"] { z-index: 1; }
+.map-marker[aria-pressed="true"] { background: #e3eeb9; color: var(--ink); border-color: var(--green); }
+.map-north, .map-scale { position: absolute; pointer-events: none; color: var(--ink); background: #fffffff0; font-size: .71rem; font-weight: 800; }
+.map-north { display: grid; justify-items: center; top: 10px; right: 10px; padding: 5px 8px; border-radius: 6px; }
+.map-north span { font-size: 1rem; line-height: 1; }
+.map-scale { bottom: 10px; left: 10px; min-width: 29px; padding-block: 3px; border: solid var(--green); border-width: 0 1px 2px; text-align: center; white-space: nowrap; }
+.map-credit { padding: 8px 12px; color: var(--muted); font-size: .68rem; line-height: 1.35; }
+.map-credit a { text-underline-offset: .14em; }
 .empty { padding: 28px 18px; border: 1px dashed #b9c9b7; border-radius: 14px; color: var(--muted); text-align: center; }
 .site-footer { display: flex; align-items: center; gap: 12px; padding-block: 20px 28px; border-top: 1px solid var(--border); color: var(--muted); font-size: .78rem; }
 .footer-brand { font-weight: 800; color: var(--green); }
 
 @media (max-width: 940px) {
+  .results-layout:has(.map-panel:not([hidden])) { grid-template-columns: 1fr; }
   .places { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 600px) {
@@ -78,9 +102,9 @@ h1, h2, h3, h4, p { margin: 0; }
   .hero { margin-top: 16px; min-height: 310px; background-position: 58% center; }
   .destinations { margin-block: 30px 38px; }
   .places { gap: 10px; }
-  .place-body, .place-source { padding-inline: 13px; }
+  .place-body { padding-inline: 13px; }
 }
 @media (max-width: 360px) {
-  .places { grid-template-columns: 1fr; }
+  .places, .results-layout:has(.map-panel:not([hidden])) .places { grid-template-columns: 1fr; }
   .region-picker button { padding-inline: 13px; }
 }
