@@ -3,6 +3,7 @@ const places = document.querySelector('#places');
 const empty = document.querySelector('#empty');
 const count = document.querySelector('#results-count');
 const title = document.querySelector('#results-title');
+const resultsLayout = document.querySelector('#results-layout');
 const cardTemplate = document.querySelector('#place-template');
 const mapPanel = document.querySelector('#places-map');
 const mapViewport = document.querySelector('#map-viewport');
@@ -31,11 +32,15 @@ function createCard(place, index) {
   card.querySelector('.place-desc').textContent = place.desc;
 
   const link = card.querySelector('.place-source');
-  const source = URL.canParse(place.source) ? new URL(place.source) : null;
-  if (source && ['https:', 'http:'].includes(source.protocol)) {
+  try {
+    const source = new URL(place.source);
+    if (!['https:', 'http:'].includes(source.protocol)) {
+      link.remove();
+      return card;
+    }
     link.href = source.href;
     link.setAttribute('aria-label', `${place.name} 출처 보기 (새 탭)`);
-  } else {
+  } catch {
     link.remove();
   }
   return card;
@@ -168,6 +173,7 @@ function showRegion(region, data) {
   mapMarkers.replaceChildren(...markers);
   mapSelection.textContent = '핀을 눌러 장소를 확인하세요.';
   mapPanel.hidden = markers.length === 0;
+  resultsLayout.classList.toggle('has-map', markers.length > 0);
   drawMap();
   empty.hidden = matches.length > 0;
   empty.textContent = '아직 이 지역에 등록된 여행지가 없어요.';
@@ -191,5 +197,9 @@ async function start() {
   }
 }
 
-new ResizeObserver(drawMap).observe(mapViewport);
+if ('ResizeObserver' in window) {
+  new ResizeObserver(drawMap).observe(mapViewport);
+} else {
+  window.addEventListener('resize', drawMap);
+}
 start();
