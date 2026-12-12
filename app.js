@@ -94,9 +94,11 @@ function drawMap() {
   mapCanvas.width = Math.round(width * pixelRatio);
   mapCanvas.height = Math.round(height * pixelRatio);
   const context = mapCanvas.getContext('2d');
+  const mapColors = getComputedStyle(mapViewport);
+  const markerLine = mapColors.getPropertyValue('--accent-edge').trim();
   context.scale(pixelRatio, pixelRatio);
-  context.fillStyle = '#eff3e5';
-  context.strokeStyle = '#c0d0ba';
+  context.fillStyle = mapColors.getPropertyValue('--map-land').trim();
+  context.strokeStyle = mapColors.getPropertyValue('--map-outline').trim();
   context.lineWidth = 1;
 
   for (const rings of boundaryPolygons) {
@@ -128,12 +130,12 @@ function drawMap() {
       context.beginPath();
       context.moveTo(px, py);
       context.lineTo(x, y);
-      context.strokeStyle = '#20533b';
+      context.strokeStyle = markerLine;
       context.lineWidth = 1.5;
       context.stroke();
       context.beginPath();
       context.arc(x, y, 2.5, 0, Math.PI * 2);
-      context.fillStyle = '#20533b';
+      context.fillStyle = markerLine;
       context.fill();
     }
   }
