@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#143b2c">
+  <title>주말엔</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="./index.html"><span class="brand-icon" aria-hidden="true"></span>주말엔</a>
+      <a class="jump-link" href="#destinations">여행지 둘러보기 <span aria-hidden="true">↓</span></a>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="hero" aria-labelledby="intro">
+      <div class="hero-content">
+        <h1 id="intro">이번 주말, <br>여기 한 번 가보자</h1>
+        <a class="hero-link" href="#destinations">지역 고르기 <span aria-hidden="true">↘</span></a>
+      </div>
+    </section>
+
+    <section class="destinations" id="destinations" aria-labelledby="destinations-title">
+      <h2 id="destinations-title">어디로 떠날까요?</h2>
+      <div class="region-picker" id="regions" role="group" aria-label="여행 지역"></div>
+      <div class="results-header">
+        <h3 id="results-title">추천 여행지</h3>
+        <p class="results-count" id="results-count" role="status"></p>
+      </div>
+      <ul class="places" id="places" aria-labelledby="results-title"></ul>
+      <p class="empty" id="empty" hidden></p>
+      <noscript><p class="empty">여행지를 보려면 JavaScript를 켜 주세요.</p></noscript>
+    </section>
+  </main>
+
+  <footer class="site-footer shell">
+    <span class="footer-brand">주말엔</span>
+    <span>지역별 주말 여행지</span>
+  </footer>
+
+  <template id="place-template">
+    <li class="place-card">
+      <div class="place-body">
+        <span class="place-icon" aria-hidden="true"></span>
+        <p class="place-kind"></p>
+        <h4 class="place-name"></h4>
+        <p class="place-desc"></p>
+      </div>
+      <a class="place-source" target="_blank" rel="noopener noreferrer">출처 보기 <span aria-hidden="true">↗</span></a>
+    </li>
+  </template>
+
+  <!-- Snapshot of data/places.json for browsers opening this page via file://. -->
+  <script type="application/json" id="offline-data">
+{
+  "regions": ["서울", "부산", "강릉", "제주도"],
+  "places": [
+    {
+      "region": "서울",
+      "name": "경복궁",
+      "desc": "광화문과 근정전이 있는 조선의 궁궐",
+      "kind": "궁궐",
+      "source": "https://korean.visitseoul.net/attractions/%EA%B2%BD%EB%B3%B5%EA%B6%81/KOP000072"
+    },
+    {
+      "region": "서울",
+      "name": "북한산국립공원",
+      "desc": "바위 능선과 북한산성을 만나는 산",
+      "kind": "산",
+      "source": "https://korean.visitseoul.net/area/%EB%B6%81%ED%95%9C%EC%82%B0%EA%B5%AD%EB%A6%BD%EA%B3%B5%EC%9B%90/KOP000369"
+    },
+    {
+      "region": "서울",
+      "name": "국립중앙박물관",
+      "desc": "반가사유상 등 한국 유물을 만나는 곳",
+      "kind": "박물관",
+      "source": "https://korean.visitseoul.net/etc-area/%EA%B5%AD%EB%A6%BD%EC%A4%91%EC%95%99%EB%B0%95%EB%AC%BC%EA%B4%80_/433"
+    },
+    {
+      "region": "서울",
+      "name": "남산서울타워",
+      "desc": "남산에서 서울 도심과 야경을 보는 곳",
+      "kind": "전망대",
+      "source": "https://korean.visitseoul.net/attractions/%EB%82%A8%EC%82%B0%EC%84%9C%EC%9A%B8%ED%83%80%EC%9B%8C/KOP000036"
+    },
+    {
+      "region": "부산",
+      "name": "해운대해수욕장",
+      "desc": "넓은 백사장이 펼쳐진 부산의 대표 바다",
+      "kind": "해변",
+      "source": "https://www.visitbusan.net/kr/index.do?lang_cd=ko&menuCd=DOM_000000201001001000&uc_seq=373"
+    },
+    {
+      "region": "부산",
+      "name": "태종대",
+      "desc": "영도 끝자락의 바다와 기암절벽",
+      "kind": "해안",
+      "source": "https://korean.visitkorea.or.kr/detail/ms_detail.do?cotid=37cbbf09-7ee8-41b5-91c8-1332d8aad82b"
+    },
+    {
+      "region": "부산",
+      "name": "감천문화마을",
+      "desc": "색색의 집이 계단처럼 이어진 산동네",
+      "kind": "마을",
+      "source": "https://www.visitbusan.net/kr/index.do?lang_cd=ko&menuCd=DOM_000000201001001000&uc_seq=365"
+    },
+    {
+      "region": "부산",
+      "name": "해동용궁사",
+      "desc": "기장 바닷가에 자리한 사찰",
+      "kind": "사찰",
+      "source": "https://www.visitbusan.net/kr/index.do?lang_cd=ko&menuCd=DOM_000000201001001000&uc_seq=261"
+    },
+    {
+      "region": "강릉",
+      "name": "경포해변",
+      "desc": "백사장 뒤로 소나무 숲이 이어지는 해변",
+      "kind": "해변",
+      "source": "https://access.visitkorea.or.kr/opentour/detail.do?cotId=aecbf04b-0211-4ef4-b8c4-6c4fe8d59700"
+    },
+    {
+      "region": "강릉",
+      "name": "오죽헌",
+      "desc": "율곡 이이가 태어난 조선시대 옛집",
+      "kind": "고택",
+      "source": "https://access.visitkorea.or.kr/ms/detail.do?cotId=b4e76408-f34d-4778-8641-dbcceb340ece"
+    },
+    {
+      "region": "강릉",
+      "name": "정동진해변",
+      "desc": "정동진역 앞에서 해돋이를 보는 해변",
+      "kind": "해변",
+      "source": "https://access.visitkorea.or.kr/ms/detail.do?cotId=60b3ac94-f4ac-44ca-a6f5-213db72833cb"
+    },
+    {
+      "region": "강릉",
+      "name": "강릉선교장",
+      "desc": "조선시대 가옥의 모습을 간직한 한옥",
+      "kind": "고택",
+      "source": "https://knsgj.net/seongyojang"
+    }
+  ]
+}
+  </script>
+</body>
+</html>
