@@ -1,4 +1,5 @@
 const regions = document.querySelector('#regions');
+const indoorToggle = document.querySelector('#indoor-only');
 const places = document.querySelector('#places');
 const empty = document.querySelector('#empty');
 const count = document.querySelector('#results-count');
@@ -169,14 +170,16 @@ function drawMap() {
   mapScale.textContent = `${scaleKm} km`;
 }
 
-function showRegion(region, data) {
-  const matches = data.places.filter((place) => place.region === region);
+function showRegion(region, data, indoorOnly) {
+  const matches = data.places.filter((place) =>
+    place.region === region && (!indoorOnly || place.indoor === true));
+  const listType = indoorOnly ? '실내 여행지' : '여행지';
   for (const button of regions.children) {
     button.setAttribute('aria-pressed', String(button.textContent === region));
   }
-  title.textContent = `${region} 추천 여행지`;
+  title.textContent = indoorOnly ? `${region} 실내 여행지` : `${region} 추천 여행지`;
   count.textContent = `${matches.length}곳`;
-  count.setAttribute('aria-label', `${region} 여행지 ${matches.length}곳`);
+  count.setAttribute('aria-label', `${region} ${listType} ${matches.length}곳`);
   visiblePlaces = matches.map((place, index) => {
     const card = createCard(place, index);
     const entry = { place, card, number: index + 1, marker: null };
@@ -201,20 +204,34 @@ function showRegion(region, data) {
   resultsLayout.classList.toggle('has-map', markers.length > 0);
   drawMap();
   empty.hidden = matches.length > 0;
-  empty.textContent = '아직 이 지역에 등록된 여행지가 없어요.';
+  empty.textContent = indoorOnly
+    ? '이 지역에 등록된 실내 여행지가 없어요.'
+    : '아직 이 지역에 등록된 여행지가 없어요.';
 }
 
 async function start() {
   try {
     const data = await loadPlaces();
+    let selectedRegion = data.regions[0];
+    let indoorOnly = false;
+    const render = () => showRegion(selectedRegion, data, indoorOnly);
     for (const region of data.regions) {
       const button = document.createElement('button');
       button.type = 'button';
       button.textContent = region;
-      button.addEventListener('click', () => showRegion(region, data));
+      button.addEventListener('click', () => {
+        selectedRegion = region;
+        render();
+      });
       regions.append(button);
     }
-    showRegion(data.regions[0], data);
+    indoorToggle.addEventListener('click', () => {
+      indoorOnly = !indoorOnly;
+      indoorToggle.setAttribute('aria-pressed', String(indoorOnly));
+      render();
+    });
+    render();
+    indoorToggle.hidden = false;
   } catch (error) {
     empty.textContent = '여행지 정보를 불러오지 못했어요. 페이지를 다시 열어 주세요.';
     empty.hidden = false;

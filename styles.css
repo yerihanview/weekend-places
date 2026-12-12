@@ -41,13 +41,15 @@ h1, h2, h3, h4, p { margin: 0; }
   color: #fffef5;
   background: linear-gradient(90deg, #09271dea 0%, #09271dbd 30%, #0b291d25 75%), #244638 url("assets/coast.jpg") center 54% / cover no-repeat;
 }
-.hero h1 { max-width: 720px; font-size: clamp(2rem, 5.5vw, 4.4rem); line-height: 1.17; font-weight: 800; letter-spacing: -.075em; word-break: keep-all; }
+.hero h1 { max-width: 720px; font-size: clamp(2rem, 5.5vw, 4.4rem); line-height: 1.17; font-weight: 800; letter-spacing: -.075em; text-align: left; word-break: keep-all; }
 .hero-link { display: inline-flex; align-items: center; gap: .75rem; margin-top: 26px; padding: 12px 17px; background: #e5efbf; border-radius: 8px; color: #183c2b; font-size: .9rem; font-weight: 800; text-decoration: none; }
 .hero-link:hover { background: #f4f9dd; }
 
 .destinations { margin-block: 39px 54px; scroll-margin-top: 22px; }
 .destinations h2 { font-size: clamp(1.65rem, 3.4vw, 2.32rem); letter-spacing: -.065em; line-height: 1.25; }
 .region-picker { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.destination-controls { align-items: center; column-gap: 16px; }
+.region-options { display: flex; flex-wrap: wrap; gap: 8px; }
 .region-picker button { padding: 8px 18px; min-height: 44px; border: 1px solid var(--border); border-radius: 8px; background: white; color: var(--green); cursor: pointer; font-size: .92rem; font-weight: 700; }
 .region-picker button:hover { background: #e8efe2; }
 .region-picker button[aria-pressed="true"] { color: white; background: var(--green); border-color: var(--green); }
@@ -106,6 +108,7 @@ h1, h2, h3, h4, p { margin: 0; }
   .shell { width: calc(100% - 32px); }
   .header-inner { min-height: 62px; }
   .hero { margin-top: 16px; min-height: 310px; background-position: 58% center; }
+  .hero h1 { font-size: clamp(1.4rem, 8vw, 2rem); }
   .destinations { margin-block: 30px 38px; }
   .places { gap: 10px; }
   .place-body { padding-inline: 13px; }
